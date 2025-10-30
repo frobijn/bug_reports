@@ -1,0 +1,71 @@
+﻿@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<h1>Help! What's happening?</h1>
+
+<p>
+    The razor-to-HTML engine seems to render to HTML in a way that cripples bootstrap table styling.
+</p>
+<p>
+    This project is a new .NET 8 Blazor WebAssembly project with all options selected, no authentication and with sample pages.
+    The problem is <b>not</b> the bootstrap CSS. As the first example demonstrates, if the HTML is correct if the razor page only contains plain HTML.
+    The source code for this page is in the project in /Pages/Home.razor; the three sections with tables are in /Pages/Tables.razor, a separate component
+    so that it is easy to get a look at the generated HTML.
+</p>
+<p>
+    The problem is also not the final HTML. To test that, the tables are placed in a separate Razor component.
+    If the razor component is rendered in the usual way, the tables are not displayed correctly.
+    If the component is first rendered as HTML and then embedded in this page, the tables are displayed correctly.
+</p>
+<p>
+    The examples use an image as element that is created from code, but the same happens if e.g. a span element is used.
+    As table styling <i>table-striped</i> is used, but the issue affects other table styling as well, e.g., alignment.
+</p>
+
+<div style="background-color: cornsilk;">
+    <h2>Tables embedded in this page as Razor component</h2>
+    The tables component is embedded as component in this razor page. There is a problem with the table striping
+    in case part of the table is generated from code.
+    <Tables />
+</div>
+
+<div style="background-color: aliceblue;">
+    <h2>Generated HTML inserted as MarkUp</h2>
+    The tables component is rendered to HTML first and than embedded in this razor page.
+    All tables have stripes.
+
+    @TablesHtmlMarkup
+</div>
+
+<div style="background-color: ivory;">
+    <h2>Generated HTML for the tables</h2>
+    The HTML that is generated for the component looks like:
+<pre>
+@TablesHtml
+</pre>
+</div>
+
+@code {
+    private string? TablesHtml
+    {
+        get; set;
+    }
+
+    private MarkupString? TablesHtmlMarkup
+        => TablesHtml is null ? null : new(TablesHtml);
+
+    protected override async Task OnInitializedAsync ()
+    {
+        await Program.Renderer!.Dispatcher.InvokeAsync(() => CreateTablesHtml());
+    }
+
+    private async Task CreateTablesHtml ()
+    {
+        if (TablesHtml is null)
+        {
+            var component = await Program.Renderer!.RenderComponentAsync(typeof(Tables), ParameterView.FromDictionary(new Dictionary<string, object?>()));
+            TablesHtml = component.ToHtmlString();
+        }
+    }
+}

@@ -1,0 +1,72 @@
+﻿<h3>HTML only</h3>
+The table has striped rows, as expected.
+
+<table class="table table-striped">
+    <tr>
+        <th>Image</th>
+        <th>Code in Razor page</th>
+    </tr>
+    <tr>
+        <td><img src="https://visualstudio.microsoft.com/wp-content/uploads/2021/10/Product-Icon.svg" style="width: 5rem;"></td>
+        <td>
+            <pre>
+&lt;img src="https://visualstudio.microsoft.com/wp-content/uploads/2021/10/Product-Icon.svg" style="width: 5rem;"&gt
+            </pre>
+        </td>
+    </tr>
+</table>
+
+<h3>Dynamic: src=@@property</h3>
+
+The stripes are gone!
+
+<table class="table table-striped">
+    <tr>
+        <th>Image</th>
+        <th>Code in Razor page</th>
+    </tr>
+    <tr>
+        <td><img src="@ImgUrl" style="width: 5rem;"></td>
+        <td>
+            <pre>
+&lt;img src="@@ImgUrl" style="width: 5rem;" /&gt
+
+@@code {
+    private static string ImgUrl
+            => "https://visualstudio.microsoft.com/wp-content/uploads/2021/10/Product-Icon.svg";
+}
+            </pre>
+        </td>
+    </tr>
+</table>
+
+<h3>Dynamic: Image element as MarkupString</h3>
+
+The stripes are gone!
+
+<table class="table table-striped">
+    <tr>
+        <th>Image</th>
+        <th>Code in Razor page</th>
+    </tr>
+    <tr>
+        <td>@ImgHtml</td>
+        <td>
+            <pre>
+@@ImgHtml
+@@code {
+    private static MarkupString ImgHtml
+            => new("&lt;img src=\"https://visualstudio.microsoft.com/wp-content/uploads/2021/10/Product-Icon.svg\" style=\"width: 5rem;\"&gt;");
+}
+            </pre>
+        </td>
+    </tr>
+</table>
+
+@code {
+    private static string ImgUrl
+            => "https://visualstudio.microsoft.com/wp-content/uploads/2021/10/Product-Icon.svg";
+
+    private static MarkupString ImgHtml
+            => new("<img src=\"https://visualstudio.microsoft.com/wp-content/uploads/2021/10/Product-Icon.svg\" style=\"width: 5rem;\">");
+}
