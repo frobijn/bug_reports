@@ -1,0 +1,4 @@
+Source: https://github.com/OpenTaal/opentaal-hunspell.git
+
+km\/u +2 removed from nl_NL.dic
+ĳ replaced by ij in nl_NL.dic
