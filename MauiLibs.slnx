@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MauiLib_From_Template_plus_TargetFramework/MauiLib1.csproj" />
+  <Project Path="MauiLib_Workaround/MauiLib2.csproj" />
+</Solution>
